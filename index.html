@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DIY ALU Simulator — Purple Black</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- custom cursor element (JS controls position) -->
+  <div id="cursor"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="logo">
+        <h1>DIY ALU Simulator</h1>
+        <p class="sub">8-bit visual ALU — binary, flags & bit flow</p>
+      </div>
+      <div class="controls">
+        <div class="sample-label">Samples</div>
+        <div class="samples">
+          <button class="chip sample-btn" data-a="10110011" data-b="01001110" data-op="ADD">ADD Example</button>
+          <button class="chip sample-btn" data-a="11110000" data-b="10101010" data-op="AND">AND Example</button>
+          <button class="chip sample-btn" data-a="01010101" data-b="00110011" data-op="SUB">SUB Example</button>
+          <button class="chip sample-btn" data-a="00001111" data-b="00000010" data-op="SHL">SHL Example</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="card input-card">
+        <h2>Inputs</h2>
+        <div class="row">
+          <label>
+            Operand A (8-bit binary)
+            <input id="inputA" maxlength="8" placeholder="e.g. 10110011"/>
+          </label>
+          <label>
+            Operand B (8-bit binary)
+            <input id="inputB" maxlength="8" placeholder="e.g. 01001110"/>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Operation
+            <select id="operation">
+              <option value="ADD">ADD</option>
+              <option value="SUB">SUB</option>
+              <option value="AND">AND</option>
+              <option value="OR">OR</option>
+              <option value="XOR">XOR</option>
+              <option value="NOT">NOT (A)</option>
+              <option value="SHL">SHL (A << 1)</option>
+              <option value="SHR">SHR (A >> 1)</option>
+            </select>
+          </label>
+
+          <label class="shift-label">
+            Shift amount
+            <input id="shiftAmount" type="number" min="0" max="7" value="1"/>
+          </label>
+        </div>
+
+        <div class="row actions">
+          <button id="runBtn" class="glow-btn">Run</button>
+          <button id="clearBtn" class="ghost-btn">Clear</button>
+          <div id="message" class="message"></div>
+        </div>
+      </div>
+
+      <div class="card output-card">
+        <h2>Output & Flags</h2>
+        <div class="result-row">
+          <div class="result-box">
+            <div class="caption">Binary</div>
+            <div id="resultBinary" class="result large mono">--------</div>
+          </div>
+          <div class="result-box">
+            <div class="caption">Decimal</div>
+            <div id="resultDecimal" class="result mono">-</div>
+          </div>
+          <div class="result-box">
+            <div class="caption">Hex</div>
+            <div id="resultHex" class="result mono">-</div>
+          </div>
+        </div>
+
+        <div class="flags">
+          <div class="flag">Carry <span id="flagC" class="flagval">0</span></div>
+          <div class="flag">Zero <span id="flagZ" class="flagval">0</span></div>
+          <div class="flag">Sign <span id="flagS" class="flagval">0</span></div>
+          <div class="flag">Overflow <span id="flagO" class="flagval">0</span></div>
+        </div>
+
+        <h3 class="trace-title">Bit Flow Trace</h3>
+        <div class="bit-trace">
+          <div class="trace-row labels">
+            <div>A</div><div>B</div><div>→</div><div>Result</div>
+          </div>
+          <div id="trace" class="trace-grid">
+            <!-- JS will populate 8-bit rows -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made for Computer Org — Purple &amp; Black theme • Visual ALU • 8-bit</p>
+      <p class="small">Tip: click sample chips to load values; try ADD with large values to see Carry/Overflow.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
